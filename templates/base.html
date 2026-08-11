@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Career Copilot</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+
+            <h1>AI Career Copilot</h1>
+
+            <nav>
+                {% if session.get("user") %}
+
+                    <a href="/dashboard">Dashboard</a>
+                    <a href="/history">History</a>
+                    <a href="/logout">Logout</a>
+
+                {% else %}
+
+                    <a href="/login">Login</a>
+                    <a href="/signup">Sign Up</a>
+
+                {% endif %}
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="container">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <footer>
+        <p>© 2026 AI CAREER COPILOT</p>
+    </footer>
+
+</body>
+
+</html>
